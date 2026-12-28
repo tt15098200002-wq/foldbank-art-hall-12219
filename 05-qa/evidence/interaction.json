@@ -1,0 +1,83 @@
+[
+  {
+    "width": 1440,
+    "keyboard": [
+      "normal",
+      "slow",
+      "error",
+      "全部",
+      "绘画",
+      "装置",
+      "摄影",
+      "visit",
+      "visit",
+      "visit",
+      "visit",
+      "reset",
+      "open"
+    ],
+    "detailsChecked": 6,
+    "colors": true,
+    "sweepTranslationRange": [
+      -570,
+      446
+    ],
+    "intermediateOpacityFrames": 19,
+    "slowFilterAndReset": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "keyboard": [
+      "normal",
+      "slow",
+      "error",
+      "全部",
+      "绘画",
+      "装置",
+      "摄影",
+      "visit",
+      "visit",
+      "visit",
+      "visit",
+      "reset",
+      "open"
+    ],
+    "detailsChecked": 6,
+    "colors": true,
+    "sweepTranslationRange": [
+      -359,
+      309
+    ],
+    "intermediateOpacityFrames": 19,
+    "slowFilterAndReset": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "keyboard": [
+      "normal",
+      "slow",
+      "error",
+      "全部",
+      "绘画",
+      "装置",
+      "摄影",
+      "visit",
+      "visit",
+      "visit",
+      "visit",
+      "reset",
+      "open"
+    ],
+    "detailsChecked": 6,
+    "colors": true,
+    "sweepTranslationRange": [
+      -294,
+      249
+    ],
+    "intermediateOpacityFrames": 19,
+    "slowFilterAndReset": true,
+    "errors": []
+  }
+]

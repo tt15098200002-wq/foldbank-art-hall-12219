@@ -1,0 +1,327 @@
+{
+  "entry": "03-reference/index.html",
+  "network": "offline",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        960
+      ],
+      "touchEmulation": false,
+      "checks": [
+        "JSON bridge equals fixtures",
+        "6 decoded posters, 36 slots, layout direction, sweep and reveal durations",
+        "Tab, Space, slow pending at 1500 ms, resolved",
+        "detail modal, Escape and focus return",
+        "inclusive date endpoints, intersection, empty and clear",
+        "failure, keyboard retry preserves both filters, valid focus",
+        "race: no stale results or error for 4000 ms after last intent",
+        "reduced motion: no active animations, same content",
+        "delayed decode injected for one stale request, last filter retained",
+        "failure takes priority over zero matches, retry resolves empty",
+        "resize breakpoints, no horizontal overflow"
+      ],
+      "atReveal": {
+        "rectangles": 36,
+        "maxDeltaPx": 0,
+        "firstCard": [
+          140,
+          380.296875,
+          570,
+          226
+        ]
+      },
+      "settled": {
+        "rectangles": 36,
+        "maxDeltaPx": 0,
+        "firstCard": [
+          140,
+          380.296875,
+          570,
+          226
+        ]
+      },
+      "initialLayoutShiftSum": 0,
+      "normalMs": 1201,
+      "slowMs": 3601,
+      "slow": {
+        "rectangles": 36,
+        "maxDeltaPx": 0,
+        "firstCard": [
+          140,
+          380.296875,
+          570,
+          226
+        ]
+      },
+      "filtered": {
+        "rectangles": 6,
+        "maxDeltaPx": 0,
+        "firstCard": [
+          140,
+          380.296875,
+          570,
+          226
+        ]
+      },
+      "filtersPassed": 13,
+      "errorMs": 901,
+      "rapidOffsetsMs": [
+        54,
+        225,
+        370,
+        526
+      ],
+      "rapidCommits": [
+        [
+          "shown",
+          [
+            "02",
+            "05"
+          ]
+        ]
+      ],
+      "reduced": {
+        "rectangles": 36,
+        "maxDeltaPx": 0,
+        "firstCard": [
+          140,
+          380.296875,
+          570,
+          226
+        ]
+      },
+      "extraWidths": [
+        671,
+        860,
+        861,
+        1050,
+        1051,
+        670,
+        768,
+        1024
+      ],
+      "jsAndResourceErrors": [],
+      "externalRequests": [],
+      "localFiles": [
+        "01.svg",
+        "02.svg",
+        "03.svg",
+        "04.svg",
+        "05.svg",
+        "06.svg",
+        "catalog.js",
+        "index.html",
+        "museum.js"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touchEmulation": true,
+      "checks": [
+        "JSON bridge equals fixtures",
+        "6 decoded posters, 36 slots, layout direction, sweep and reveal durations",
+        "Tab, Space, slow pending at 1500 ms, resolved",
+        "detail modal, Escape and focus return",
+        "inclusive date endpoints, intersection, empty and clear",
+        "failure, keyboard retry preserves both filters, valid focus",
+        "race: no stale results or error for 4000 ms after last intent",
+        "reduced motion: no active animations, same content",
+        "delayed decode injected for one stale request, last filter retained",
+        "failure takes priority over zero matches, retry resolves empty"
+      ],
+      "atReveal": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          15.59375,
+          383.765625,
+          358.796875,
+          356.390625
+        ]
+      },
+      "settled": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          15.59375,
+          383.765625,
+          358.796875,
+          356.390625
+        ]
+      },
+      "initialLayoutShiftSum": 0,
+      "normalMs": 1201,
+      "slowMs": 3602,
+      "slow": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          15.59375,
+          383.765625,
+          358.796875,
+          356.390625
+        ]
+      },
+      "filtered": {
+        "rectangles": 6,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          15.59375,
+          383.765625,
+          358.796875,
+          356.390625
+        ]
+      },
+      "filtersPassed": 13,
+      "errorMs": 900,
+      "rapidOffsetsMs": [
+        55,
+        223,
+        370,
+        537
+      ],
+      "rapidCommits": [
+        [
+          "shown",
+          [
+            "02",
+            "05"
+          ]
+        ]
+      ],
+      "reduced": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          15.59375,
+          383.765625,
+          358.796875,
+          356.390625
+        ]
+      },
+      "jsAndResourceErrors": [],
+      "externalRequests": [],
+      "localFiles": [
+        "01.svg",
+        "02.svg",
+        "03.svg",
+        "04.svg",
+        "05.svg",
+        "06.svg",
+        "catalog.js",
+        "index.html",
+        "museum.js"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "touchEmulation": true,
+      "checks": [
+        "JSON bridge equals fixtures",
+        "6 decoded posters, 36 slots, layout direction, sweep and reveal durations",
+        "Tab, Space, slow pending at 1500 ms, resolved",
+        "detail modal, Escape and focus return",
+        "inclusive date endpoints, intersection, empty and clear",
+        "failure, keyboard retry preserves both filters, valid focus",
+        "race: no stale results or error for 4000 ms after last intent",
+        "reduced motion: no active animations, same content",
+        "delayed decode injected for one stale request, last filter retained",
+        "failure takes priority over zero matches, retry resolves empty"
+      ],
+      "atReveal": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          12.796875,
+          383.765625,
+          294.390625,
+          324.1875
+        ]
+      },
+      "settled": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          12.796875,
+          383.765625,
+          294.390625,
+          324.1875
+        ]
+      },
+      "initialLayoutShiftSum": 0,
+      "normalMs": 1201,
+      "slowMs": 3601,
+      "slow": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          12.796875,
+          383.765625,
+          294.390625,
+          324.1875
+        ]
+      },
+      "filtered": {
+        "rectangles": 6,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          12.796875,
+          383.765625,
+          294.390625,
+          324.1875
+        ]
+      },
+      "filtersPassed": 13,
+      "errorMs": 900,
+      "rapidOffsetsMs": [
+        51,
+        216,
+        382,
+        530
+      ],
+      "rapidCommits": [
+        [
+          "shown",
+          [
+            "02",
+            "05"
+          ]
+        ]
+      ],
+      "reduced": {
+        "rectangles": 36,
+        "maxDeltaPx": 0.0,
+        "firstCard": [
+          12.796875,
+          383.765625,
+          294.390625,
+          324.1875
+        ]
+      },
+      "jsAndResourceErrors": [],
+      "externalRequests": [],
+      "localFiles": [
+        "01.svg",
+        "02.svg",
+        "03.svg",
+        "04.svg",
+        "05.svg",
+        "06.svg",
+        "catalog.js",
+        "index.html",
+        "museum.js"
+      ],
+      "pass": true
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}
