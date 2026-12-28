@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 940" width="1360" height="940" lang="zh-CN">
+<title>叠岸艺术馆 · 展讯骨架与内容布局对照</title>
+<defs>
+ <style>
+ text{font:17px system-ui,sans-serif;fill:#162224}
+ .h{font-size:30px;font-weight:bold}.b{font-weight:bold;fill:#143bbc}.m{font-size:15px;fill:#53605e}
+ .panel{fill:#fffefa;stroke:#adb3af;stroke-width:1.5}.line{fill:none;stroke:#9ca7a5;stroke-width:1.2}
+ .ghost{fill:#d9dedb}
+ </style>
+ <g id="bar"><rect width="780" height="45" rx="4" class="panel"/><text x="18" y="29">全部　　 绘画　　 装置　　 摄影</text><text x="495" y="29">到访日　[ 年 / 月 / 日 ]　 清除</text></g>
+ <g id="blank">
+  <rect width="380" height="170" rx="7" class="panel"/><rect width="148" height="170" class="ghost"/>
+  <path d="M0 0L148 170M148 0L0 170" class="line"/>
+  <g class="ghost"><rect x="164" y="18" width="44" height="19" rx="4"/><rect x="164" y="51" width="145" height="24" rx="5"/>
+  <rect x="164" y="87" width="130" height="16" rx="4"/><rect x="164" y="135" width="67" height="17" rx="4"/><rect x="318" y="135" width="45" height="17" rx="4"/></g>
+ </g>
+ <g id="content">
+  <rect width="380" height="170" rx="7" class="panel"/><rect width="148" height="170" fill="#e5ebff"/>
+  <text x="37" y="92" class="b">SVG 海报</text>
+  <text x="164" y="34" class="m">展类</text><text x="323" y="34" class="m">编号</text>
+  <text x="164" y="72" font-weight="bold">展览名称</text><text x="164" y="101" class="m">起止日期</text>
+  <path d="M164 120H365" class="line"/><text x="164" y="150" class="m">楼层 · 展厅</text><text x="304" y="150" class="b">看展讯</text>
+ </g>
+</defs>
+<rect width="1360" height="940" fill="#f6f5ef"/>
+<text class="h" x="50" y="60">展览日历　/　骨架与内容</text><text x="1060" y="56" class="b">FOLDBANK　 ·　 01</text>
+<path d="M50 83H1310" stroke="#162224" stroke-width="2"/>
+<g transform="translate(50 120)">
+ <text class="b">A　桌面双列　/　同一位置的两个时刻</text>
+ <text x="0" y="52">馆名与标志</text><text x="530" y="52">常规　 慢速　 模拟失败</text>
+ <path d="M0 70H780" class="line"/><text class="h" y="121">展览日历</text>
+ <circle cx="681" cy="109" r="29" fill="#e0f385"/><path d="M560 123Q640 50 770 123M560 113Q640 40 770 113" fill="none" stroke="#143bbc" stroke-width="2"/>
+ <use href="#bar" y="155"/>
+ <text y="236" class="m">等待　·　灰块扫光 →</text>
+ <use href="#blank" y="255"/><use href="#blank" x="400" y="255"/>
+ <text y="472" class="m">成功　·　在原槽位淡入</text>
+ <use href="#content" y="490"/><use href="#content" x="400" y="490"/>
+ <text y="707">错误 → 保持条件重试　　　空结果 → 清除筛选　　　快速切换 → 最后意图生效</text>
+ <text y="756" class="m">示意首行。其余行按相同规则续排，平板切为一列横卡。错误与空态替换整个列表。</text>
+</g>
+<g transform="translate(922 120)">
+ <text class="b">B　手机单列　/　上图下文</text>
+ <rect x="0" y="28" width="370" height="712" rx="19" class="panel"/>
+ <text x="20" y="68">馆名与标志</text><text x="20" y="107">加载模拟　　常规　 慢速　 失败</text>
+ <path d="M20 127H350" class="line"/>
+ <text x="20" y="186" class="h">展览日历</text><circle cx="310" cy="173" r="24" fill="#e0f385"/>
+ <text x="20" y="241">全部　　 绘画　　 装置　　 摄影</text>
+ <text x="20" y="283">到访日　[ 年 / 月 / 日 ]　　 清除</text>
+ <text x="20" y="335" class="m">状态与数量</text>
+ <rect x="20" y="350" width="330" height="342" class="panel"/>
+ <rect x="20" y="350" width="330" height="165" fill="#e5ebff"/>
+ <text class="b" x="90" y="438">海报居中裁切　2 : 1</text>
+ <text x="35" y="550" class="m">展类</text><text x="300" y="550" class="m">编号</text>
+ <text x="35" y="589">展览名称</text><text x="35" y="621" class="m">起止日期</text>
+ <path d="M35 642H336" class="line"/><text x="35" y="673">楼层 · 展厅</text><text x="274" y="673" class="b">看展讯</text>
+ <text y="777" class="m">单卡信息区 177 px，等待和成功使用同一外框。</text>
+</g>
+</svg>
