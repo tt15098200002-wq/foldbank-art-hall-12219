@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>展览日历 · 叠岸艺术馆</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#162224;--blue:#143bbc;--muted:#53605e;--rule:#c6ccc3;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer}
+button{padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+button:hover{color:var(--blue);background:#e7ebff}
+:focus-visible,#visit:focus-within{outline:3px solid #b33a03;outline-offset:2px}
+header{border-bottom:1px solid var(--rule)}
+.bar,.brand,#network,.mast,.filters,#media,.date,.tail,.meta{display:flex;align-items:center}
+.bar,.mast,.filters,.tail,.meta{justify-content:space-between}
+.bar{padding-block:17px;gap:14px}
+.brand{gap:11px;font-weight:750;font-size:20px;line-height:1.25;letter-spacing:.07em}
+.brand svg,#fold{color:var(--blue)}
+.brand small{display:block;font:700 10px/1.4 system-ui;letter-spacing:.1em}
+#network{color:var(--muted);font-size:13px;gap:2px}
+#network span{margin-right:10px}
+#network button{border-radius:6px;font-weight:500}
+#network [aria-pressed=true]{color:var(--blue);background:#e2e7fc;font-weight:700}
+.mast{padding-block:28px;gap:12px}
+.season{color:var(--blue);font-weight:700;letter-spacing:.06em;font-size:14px}
+h1{font-size:clamp(40px,5vw,68px);line-height:1.23;letter-spacing:.015em;margin-top:6px}
+#fold{width:min(38%,360px)}
+.filters{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;gap:12px}
+#media{gap:6px}
+#media button{border-radius:24px;padding:0 21px;font-size:15px}
+#media [aria-pressed=true]{background:var(--ink);color:white}
+.date{gap:12px;font-size:14px}
+.date input{background:var(--card);border:1px solid #9da9a7;border-radius:6px;padding:0 10px;width:166px;min-width:0;font:15px system-ui}
+#reset{color:var(--blue);padding:0 6px}
+#notice{display:flex;align-items:center;gap:9px;min-height:58px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+#notice::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+#wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:var(--card);position:relative;display:grid;grid-template-columns:39% minmax(0,1fr);height:226px;box-shadow:0 0 0 1px #19253120;border-radius:10px;overflow:hidden}
+.cover{height:100%;background:#e1e2dc;overflow:hidden}
+.cover img{display:block;object-fit:cover;width:100%;height:100%}
+.info{display:grid;grid-template-rows:24px 42px 24px 1fr;gap:8px;padding:23px 24px 14px}
+.kind{display:inline-block;background:#e5ebff;color:#1238b3;font-size:13px;line-height:24px;padding:0 10px;border-radius:4px;font-weight:600}
+.num{color:var(--muted);font:13px monospace;letter-spacing:.07em}
+.title{font-size:clamp(24px,2.1vw,30px);line-height:42px;font-weight:680}
+.period,.room{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.period{line-height:24px}
+.tail{align-self:end;border-top:1px solid #dde0da;height:49px;padding-top:4px}
+.open{color:var(--blue);padding:0 2px}
+.open span{font:20px system-ui;vertical-align:-1px}
+.slot{position:relative}
+.slot>*{opacity:1}
+.wait .slot>*{visibility:hidden}
+.wait .slot{color:transparent;border-color:transparent}
+.wait .slot::after{content:"";position:absolute;inset:0;border-radius:5px;background:#e5e6df}
+.wait .cover::after{background:#daddd6;border-radius:0}
+.wait .meta::after{right:78%}
+.wait .title::after{inset:6px 26% 6px 0}
+.wait .period::after{inset:3px 34% 3px 0}
+.wait .tail::after{inset:14px 0;clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,77% 0,100% 0,100% 100%,77% 100%,77% 0)}
+.wait article::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(103deg,transparent 27%,#ffffff9c 50%,transparent 73%);animation:sweep 1450ms ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.shown .slot{animation:reveal 320ms ease-out both}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wait article::after{display:none}.shown .slot{animation:none}}
+#message{background:var(--card);border:1px solid var(--rule);text-align:center;padding:36px 14px;border-radius:10px}
+#symbol{font-size:30px;color:var(--blue);font-weight:bold}
+#message p,dialog p{color:var(--muted);margin:10px 0 20px}
+#message button,dialog button{color:white;background:var(--blue);border-radius:6px}
+dialog{background:var(--card);border:0;color:var(--ink);padding:30px;border-radius:14px;width:min(92%,480px)}
+dialog::backdrop{background:#091723a6}
+dialog form{text-align:right}
+dialog h2{margin-top:12px;font-size:30px}
+#intro{border-top:1px solid var(--rule);padding-top:18px;line-height:1.85;color:var(--ink)}
+footer{font-size:13px;margin-top:30px;padding:22px 0;border-top:1px solid var(--rule);color:var(--muted)}
+@media(max-width:1050px){.info{padding:18px 16px 10px}#wall{gap:15px}#media button{padding:0 16px}}
+@media(max-width:860px){#wall{grid-template-columns:1fr}article{grid-template-columns:34% 1fr}.info{padding:22px 24px 14px}.filters{flex-wrap:wrap}.title{font-size:27px}}
+@media(max-width:670px){
+ .bar{flex-direction:column;align-items:stretch;gap:10px;padding-block:14px 8px}
+ .brand{font-size:18px}.brand svg{width:36px}
+ #network{justify-content:space-between}#network button{padding-inline:11px}#network span{margin:0}
+ .mast{padding:18px 0}.season{font-size:12px}h1{font-size:36px}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:10px 0}
+ #media{display:grid;grid-template-columns:repeat(4,1fr)}
+ #media button{padding:0}
+ .date{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+ .filters,.date input{width:100%}
+ #notice{min-height:46px;font-size:13px}
+ article{grid-template-columns:100%;grid-template-rows:auto 177px;height:auto}
+ .cover{width:100%;aspect-ratio:2/1;height:auto}
+ .info{padding:14px 17px 10px;gap:4px;grid-template-rows:24px 36px 23px 1fr}
+ .title{font-size:24px;line-height:36px}
+ .tail{height:46px;padding-top:1px}
+}
+@media(max-width:360px){#network button{padding-inline:7px}.date{gap:5px}.date input{padding:0 4px;font-size:14px}#reset{padding:0 3px}.room{font-size:13px}}
+
+/* Before deferred scripts attach the first placeholders, keep the footer below the fold. */
+#wall[aria-busy=true]:empty{min-height:100vh}
+</style>
+<script defer src="catalog.js"></script>
+<script defer src="museum.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M0 36V0h12v24L24 0h15L21 36Zm27 0L42 6v30z"/></svg>
+    <div>叠岸艺术馆<small>FOLDBANK ART HALL</small></div></div>
+    <div role="group" aria-label="模拟加载场景" id="network">
+      <span>加载模拟</span>
+      <button data-net="normal">常规</button><button data-net="slow">慢速</button><button data-net="error">模拟失败</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="mast">
+    <div><div class="season">2027　 /　春夏展季</div><h1>展览日历</h1></div>
+    <svg viewBox="0 0 390 126" aria-hidden="true" id="fold">
+       <circle cx="236" cy="63" r="62" fill="#e0f385"/>
+       <g stroke="currentColor" stroke-width="2" fill="none" id="ribs"></g>
+    </svg>
+  </div>
+  <div class="filters">
+    <div role="group" aria-label="展览类型" id="media">
+      <button data-type="全部">全部</button><button data-type="绘画">绘画</button><button data-type="装置">装置</button><button data-type="摄影">摄影</button>
+    </div>
+    <div class="date"><label for="visit">到访日</label><input type="date" id="visit"><button id="reset">清除筛选</button></div>
+  </div>
+  <p id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section id="wall" aria-label="展览列表" aria-busy="true"></section>
+  <section hidden id="message">
+    <div id="symbol" aria-hidden="true"></div>
+    <h2></h2><p></p><button></button>
+  </section>
+  <noscript>请启用浏览器的 JavaScript 以查看展讯。</noscript>
+</main>
+<footer class="wrap">叠岸艺术馆　/　虚构展讯，离线演示</footer>
+<template id="ticket">
+  <article>
+    <div class="cover slot"><img alt=""></div>
+    <div class="info">
+      <div class="meta slot"><span class="kind"></span><span class="num"></span></div>
+      <h2 class="title slot"></h2>
+      <p class="period slot"></p>
+      <div class="tail slot"><span class="room"></span><button class="open" aria-haspopup="dialog">看展讯 <span aria-hidden="true">↗</span></button></div>
+    </div>
+  </article>
+</template>
+<dialog aria-labelledby="detailTitle">
+  <form method="dialog"><button autofocus>关闭 <span aria-hidden="true">×</span></button></form>
+  <span class="kind"></span><h2 id="detailTitle"></h2>
+  <p id="where"></p><p id="intro"></p>
+</dialog>
+</body></html>
